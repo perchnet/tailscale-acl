@@ -195,9 +195,9 @@
 		// bootc fleet (proposed, reviewed via PR)
 		"tag:bootc-fleet":   ["group:komodo-admin"],
 		"tag:bootc-builder": ["group:komodo-admin"],
-		"tag:op-connect":       [],
-		"tag:prod":             [],
-		"tag:router":           [],
+		"tag:op-connect":    [],
+		"tag:prod":          [],
+		"tag:router":        [],
 
 		// tailscale ssh recorder
 		"tag:ssh-recorder": [],
