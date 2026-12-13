@@ -2,6 +2,18 @@
 	// Define grants that govern access for users, groups, autogroups, tags,
 	// Tailscale IP addresses, and subnet ranges.
 	"grants": [
+		// bootc fleet: nodes may reach Komodo Core API/websocket only (tcp 9120).
+		{
+			"src": ["tag:bootc-fleet"],
+			"dst": ["tag:komodo-core"],
+			"ip":  ["tcp:9120"],
+		},
+		// bootc fleet: admins reach fleet nodes over SSH only.
+		{
+			"src": ["group:komodo-admin"],
+			"dst": ["tag:bootc-fleet"],
+			"ip":  ["tcp:22"],
+		},
 		{
 			"src": ["*"],
 			"dst": ["autogroup:internet"],
@@ -86,6 +98,13 @@
 
 	// Define users and devices that can use Tailscale SSH.
 	"ssh": [
+		// bootc fleet: Tailscale SSH for admins into fleet nodes, as runner/admin only.
+		{
+			"action": "check",
+			"src":    ["group:komodo-admin"],
+			"dst":    ["tag:bootc-fleet"],
+			"users":  ["runner", "admin"],
+		},
 		// Allow all users to SSH into their own devices in check mode.
 		// Comment this section out if you want to define specific restrictions.
 		{
@@ -173,6 +192,9 @@
 		"tag:hypervisor":       [],
 		"tag:komodo-core":      [],
 		"tag:komodo-periphery": [],
+		// bootc fleet (proposed, reviewed via PR)
+		"tag:bootc-fleet":   ["group:komodo-admin"],
+		"tag:bootc-builder": ["group:komodo-admin"],
 		"tag:op-connect":       [],
 		"tag:prod":             [],
 		"tag:router":           [],
