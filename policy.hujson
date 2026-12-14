@@ -60,12 +60,6 @@
 			"ip":  ["8120", "9120", "443"],
 		},
 
-		// bootc fleet: nodes may reach briorg's Komodo core (cross-tailnet, tcp 9120).
-		{
-			"src": ["tag:bootc-fleet"],
-			"dst": ["tag://perchnet-legacy/komodo-core"],
-			"ip":  ["tcp:9120"],
-		},
 		// briorg's Komodo core may reach bootc fleet Periphery agents (cross-tailnet, tcp 8120).
 		{
 			"src": ["tag://perchnet-legacy/komodo-core"],
