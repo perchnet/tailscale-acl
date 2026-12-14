@@ -60,6 +60,13 @@
 			"ip":  ["8120", "9120", "443"],
 		},
 
+		// briorg's Komodo core may reach bootc fleet Periphery agents (cross-tailnet, tcp 8120).
+		{
+			"src": ["tag://perchnet-legacy/komodo-core"],
+			"dst": ["tag:bootc-fleet"],
+			"ip":  ["tcp:8120"],
+		},
+
 		// override-all
 		{
 			"src": ["*"],
@@ -244,6 +251,7 @@
 				"tag:hypervisor",
 				"tag:komodo-core",
 				"tag:komodo-periphery",
+				"tag:bootc-fleet",
 				"tag:router",
 				"tag:bluebubbles",
 				"tag:home-assistant",
