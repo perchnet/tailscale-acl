@@ -14,6 +14,12 @@
 			"dst": ["tag:bootc-fleet"],
 			"ip":  ["tcp:22"],
 		},
+		// OpenClaw: admins reach the OpenClaw Tailscale Service (svc:oc) over HTTPS only.
+		{
+			"src": ["group:komodo-admin"],
+			"dst": ["svc:oc"],
+			"ip":  ["tcp:443"],
+		},
 		{
 			"src": ["*"],
 			"dst": ["autogroup:internet"],
@@ -153,7 +159,13 @@
 		},
 	],
 
-	"autoApprovers": {"services": {"tag:border0-managed": ["tag:border0-managed"]}},
+	"autoApprovers": {
+		"services": {
+			"tag:border0-managed": ["tag:border0-managed"],
+			// OpenClaw gateway: nodes tagged tag:openclaw may advertise svc:oc without manual approval.
+			"svc:oc": ["tag:openclaw"],
+		},
+	},
 
 	"tagOwners": {
 		// bluebubbles server
@@ -202,9 +214,11 @@
 		// bootc fleet (proposed, reviewed via PR)
 		"tag:bootc-fleet":   ["group:komodo-admin"],
 		"tag:bootc-builder": ["group:komodo-admin"],
-		"tag:op-connect":    [],
-		"tag:prod":          [],
-		"tag:router":        [],
+		// OpenClaw host (also carries tag:bootc-fleet). Owned by admins only, so a fleet node cannot claim it.
+		"tag:openclaw":   ["group:komodo-admin"],
+		"tag:op-connect": [],
+		"tag:prod":       [],
+		"tag:router":     [],
 
 		// tailscale ssh recorder
 		"tag:ssh-recorder": [],
