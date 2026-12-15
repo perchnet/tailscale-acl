@@ -215,10 +215,10 @@
 		"tag:bootc-fleet":   ["group:komodo-admin"],
 		"tag:bootc-builder": ["group:komodo-admin"],
 		// OpenClaw host (also carries tag:bootc-fleet). Owned by admins only, so a fleet node cannot claim it.
-		"tag:openclaw": ["group:komodo-admin"],
-		"tag:op-connect":    [],
-		"tag:prod":          [],
-		"tag:router":        [],
+		"tag:openclaw":   ["group:komodo-admin"],
+		"tag:op-connect": [],
+		"tag:prod":       [],
+		"tag:router":     [],
 
 		// tailscale ssh recorder
 		"tag:ssh-recorder": [],
